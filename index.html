@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al-Jolani: La Metamorfosi del Jihad</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .serif { font-family: 'Libre+Baskerville', serif; }
+        .fade-in { animation: fadeIn 0.8s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .option-btn:hover:not(:disabled) { transform: translateX(8px); }
+        .prose p { margin-bottom: 1.5rem; }
+    </style>
+</head>
+<body class="bg-[#faf9f6] text-stone-900 min-h-screen">
+
+    <div id="root" class="max-w-3xl mx-auto px-6 py-12 md:py-20">
+        <!-- Content injected by JS -->
+    </div>
+
+    <script>
+        const data = [
+            {
+                id: 1,
+                title: "Le radici nel caos iracheno",
+                content: "Abu Mohammad al-Jolani non nasce dal nulla. La sua formazione avviene nel cuore della resistenza irachena post-2003, all'ombra di Abu Musab al-Zarqawi. È in quegli anni che Jolani apprende l'arte della guerra asimmetrica e della gestione del terrore. Inviato in Siria nel 2011 per fondare Jabhat al-Nusra, dimostra subito una capacità organizzativa superiore, attirando combattenti locali e stranieri grazie a una retorica che mescola jihadismo globale e istanze rivoluzionarie siriane. La sua figura emerge come quella di un operativo pragmatico, capace di mimetizzarsi tra le pieghe del conflitto, lontano dalle telecamere ma onnipresente sul campo di battaglia.",
+                question: "In quale contesto ha iniziato la sua carriera militare Jolani?",
+                options: [
+                    "Durante le primavere arabe in Tunisia",
+                    "Nella resistenza irachena sotto Al-Qaeda in Iraq",
+                    "Come ufficiale dell'esercito regolare siriano"
+                ],
+                correct: 1,
+                feedback: "Jolani era un luogotenente di fiducia di Baghdadi in Iraq prima di essere inviato in Siria."
+            },
+            {
+                id: 2,
+                title: "Lo scisma strategico",
+                content: "Il 2013 segna il momento decisivo. Abu Bakr al-Baghdadi annuncia l'assorbimento di Jabhat al-Nusra nello Stato Islamico dell'Iraq e del Levante (ISIS). Jolani, in una mossa rischiosa e senza precedenti, rifiuta pubblicamente l'ordine, giurando fedeltà direttamente ad Ayman al-Zawahiri. Questa non è solo una lotta di potere, ma una divergenza strategica fondamentale: mentre l'ISIS punta al califfato immediato e brutale, Jolani capisce che per sopravvivere in Siria deve 'sirianizzare' la sua lotta, cercando il supporto delle popolazioni locali e delle altre fazioni ribelli, evitando l'isolamento totale del movimento.",
+                question: "Perché Jolani rifiutò la fusione con l'ISIS nel 2013?",
+                options: [
+                    "Per ritirarsi definitivamente dalla vita militare",
+                    "Per preservare l'autonomia della sua fazione e il legame con il territorio",
+                    "Perché non approvava i metodi violenti di Baghdadi"
+                ],
+                correct: 1,
+                feedback: "Comprese che l'estremismo globale dell'ISIS avrebbe alienato i siriani e le potenze regionali."
+            },
+            {
+                id: 3,
+                title: "La diplomazia dell'immagine",
+                content: "Negli ultimi anni, abbiamo assistito a una trasformazione iconografica studiata meticolosamente. Jolani ha abbandonato il turbante e la divisa militare per indossare completi occidentali e camicie stirate. Questa 'diplomazia dell'immagine' è accompagnata da interviste rilasciate a testate internazionali. Il messaggio è chiaro: 'Non siamo più una minaccia per l'Occidente; siamo un'autorità di governo locale con cui si deve negoziare'. È il tentativo di rimuovere HTS dalle liste nere del terrorismo attraverso un rebranding che molti osservatori definiscono puramente opportunistico.",
+                question: "Cosa simboleggia il cambio d'abito di Jolani nelle interviste recenti?",
+                options: [
+                    "Un sincero ripudio di ogni forma di radicalismo",
+                    "Una strategia di pubbliche relazioni per ottenere legittimità",
+                    "Un obbligo imposto dal protocollo diplomatico turco"
+                ],
+                correct: 1,
+                feedback: "Si tratta di un'operazione di 'whitewashing' politico per presentarsi come interlocutore credibile."
+            },
+            {
+                id: 4,
+                title: "Il laboratorio di Idlib",
+                content: "Oggi Jolani non è solo un comandante; è il sovrano di fatto della provincia di Idlib. Attraverso il Governo di Salvezza Nazionale, controlla ogni aspetto della vita civile: dall'importazione di carburante alla riscossione delle tasse, dalla gestione dei tribunali all'assistenza ai profughi. Questa struttura ha creato un ordine brutale ma funzionale, preferibile per alcuni al caos delle zone controllate da altre milizie. Tuttavia, questa stabilità è pagata a caro prezzo: il dissenso è schiacciato e il controllo sociale è totale, rendendo Idlib un esperimento unico di jihadismo amministrativo.",
+                question: "Qual è il pilastro del potere di Jolani a Idlib oggi?",
+                options: [
+                    "Il controllo delle risorse economiche e delle istituzioni civili",
+                    "Il sostegno incondizionato di tutti i paesi dell'ONU",
+                    "Un accordo di pace definitivo con il regime di Damasco"
+                ],
+                correct: 0,
+                feedback: "Il controllo dei servizi e dei flussi economici rende HTS l'unica forza capace di governare la regione."
+            },
+            {
+                id: 5,
+                title: "L'equilibrio con Ankara",
+                content: "La sopravvivenza di Jolani è intrinsecamente legata alla presenza militare della Turchia. Jolani ha dovuto trasformare HTS da forza ribelle incontrollata a 'garante' della sicurezza che non disturba gli interessi strategici di Ankara. Questo equilibrio è precario: deve soddisfare i turchi per evitare l'invasione russa o siriana, ma allo stesso tempo deve mantenere la sua credibilità come leader rivoluzionario agli occhi dei suoi combattenti più radicali. Un passo falso verso la moderazione eccessiva potrebbe scatenare rivolte interne.",
+                question: "Qual è il principale vincolo esterno per l'azione di Jolani?",
+                options: [
+                    "Le sanzioni economiche globali",
+                    "La necessità di coordinarsi con la strategia di sicurezza turca",
+                    "L'alleanza con le forze curde del SDF"
+                ],
+                correct: 1,
+                feedback: "Idlib è oggi una zona di influenza turca e Jolani è obbligato a rispettarne i parametri."
+            },
+            {
+                id: 6,
+                title: "La guerra civile interna",
+                content: "Uno degli aspetti più crudi della sua ascesa è la spietata campagna condotta contro i suoi ex compagni. Per dimostrare la sua affidabilità internazionale, HTS ha dato la caccia alle cellule dell'ISIS e della fazione lealista di Al-Qaeda. Jolani ha utilizzato i suoi servizi segreti per arrestare ed eliminare coloro che accusavano il suo governo di aver tradito la rivoluzione. Questa guerra interna al jihadismo ha rafforzato il suo controllo solitario, ma ha creato un sottobosco di nemici giurati pronti a colpirlo alla prima occasione utile.",
+                question: "Come ha reagito Jolani verso i gruppi jihadisti più radicali a Idlib?",
+                options: [
+                    "Ha offerto loro cariche governative",
+                    "Li ha combattuti militarmente per isolarli",
+                    "Ha finanziato le loro operazioni estere"
+                ],
+                correct: 1,
+                feedback: "Questa 'pulizia' serve a vendersi all'esterno come forza stabilizzatrice contro il terrore globale."
+            },
+            {
+                id: 7,
+                title: "I nuovi oligarchi",
+                content: "Sotto la gestione di Jolani, l'economia di Idlib è stata centralizzata. HTS controlla società che gestiscono il commercio di beni di prima necessità. Questo sistema ha creato una nuova classe di oligarchi legati al gruppo. Mentre i profughi vivono in condizioni disperate, il centro di Idlib vede la nascita di attività commerciali moderne. Questa disparità economica è una delle critiche principali della popolazione civile, che spesso percepisce Jolani non come un liberatore, ma come un nuovo signore della guerra interessato al profitto personale e del gruppo.",
+                question: "Cosa lamenta maggiormente la popolazione civile sotto HTS?",
+                options: [
+                    "La mancanza di intrattenimento",
+                    "La corruzione e il monopolio economico del gruppo",
+                    "L'obbligo di parlare arabo classico"
+                ],
+                correct: 1,
+                feedback: "La gestione delle risorse è vista come un mezzo di arricchimento per l'élite di HTS."
+            },
+            {
+                id: 8,
+                title: "Il pugno di ferro",
+                content: "Nonostante il rebranding civile, le prigioni di Jolani rimangono luoghi di terrore. Attivisti, giornalisti e semplici cittadini che osano criticare il Governo di Salvezza spariscono regolarmente. Le torture documentate dalle organizzazioni internazionali ricordano i metodi del regime siriano. Jolani giustifica questa repressione come necessaria per prevenire infiltrazioni nemiche, ma la realtà è quella di una polizia politica onnipresente che garantisce che nessuna voce discordante possa mai organizzarsi o minacciare il suo primato.",
+                question: "Qual è il destino di chi critica pubblicamente Jolani a Idlib?",
+                options: [
+                    "L'esilio volontario garantito",
+                    "L'arresto arbitrario e la detenzione nelle carceri di HTS",
+                    "Un premio per la libertà di espressione"
+                ],
+                correct: 1,
+                feedback: "Il volto 'civile' di Jolani non si estende affatto alla tolleranza del dissenso politico."
+            },
+            {
+                id: 9,
+                title: "Islamismo e Nazione",
+                content: "L'ideologia attuale di Jolani è un ibrido complesso. Ha gradualmente rimosso i riferimenti al jihad globale contro l'Occidente per concentrarsi sulla liberazione della Siria dal regime di Assad e dall'influenza iraniana. Questo 'nazionalismo islamista' è un tentativo di attirare le potenze sunnite regionali e di integrarsi in una futura soluzione politica del conflitto siriano. Molti si chiedono se questo sia un cambiamento reale o solo una dissimulazione strategica (Taqiyya) per consolidare il potere locale.",
+                question: "In cosa differisce l'ideologia attuale di Jolani da quella originale?",
+                options: [
+                    "Abbraccia il secolarismo integrale",
+                    "Si focalizza sulla causa siriana anziché sul jihad mondiale",
+                    "Promuove una monarchia assoluta"
+                ],
+                correct: 1,
+                feedback: "Jolani ha rotto con l'idea di colpire 'il nemico lontano' per radicarsi nel contesto nazionale."
+            },
+            {
+                id: 10,
+                title: "L'ultima scommessa",
+                content: "Al-Jolani rimane l'uomo più ricercato dalla Russia e da Damasco, ma è anche una figura scomoda per i ribelli. Il suo futuro è un paradosso: è troppo potente per essere ignorato, ma troppo legato al passato per essere accettato pienamente. La sua scommessa finale è diventare 'indispensabile'. Se riuscirà a mantenere Idlib come un'entità stabile, potrebbe sopravvivere anche alla fine del conflitto formale. In caso contrario, il suo destino sarà segnato da un tradimento interno o da un attacco mirato, come accaduto a molti leader prima di lui.",
+                question: "Qual è l'obiettivo ultimo della strategia di Jolani?",
+                options: [
+                    "Riconquistare l'intero Iraq",
+                    "Rendersi indispensabile per la stabilità della regione",
+                    "Fuggire e ritirarsi a vita privata"
+                ],
+                correct: 1,
+                feedback: "La sua strategia si basa sulla convinzione che il mondo preferisca il suo ordine al caos totale."
+            }
+        ];
+
+        let currentState = 0;
+        let selectedOption = null;
+        let showFeedback = false;
+
+        function render() {
+            const root = document.getElementById('root');
+            const item = data[currentState];
+            const progress = ((currentState + 1) / data.length) * 100;
+
+            root.innerHTML = `
+                <!-- Progress -->
+                <div class="fixed top-0 left-0 w-full h-1 bg-stone-200">
+                    <div class="h-full bg-stone-900 transition-all duration-500" style="width: ${progress}%"></div>
+                </div>
+
+                <div class="fade-in">
+                    <h2 class="serif text-4xl md:text-5xl font-bold mb-10 leading-tight text-stone-900">
+                        ${item.title}
+                    </h2>
+                    
+                    <div class="prose max-w-none mb-16">
+                        <p class="text-xl text-stone-700 leading-relaxed font-light">
+                            ${item.content}
+                        </p>
+                    </div>
+
+                    <!-- Question Section -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-stone-100">
+                        <p class="text-stone-500 text-sm font-semibold uppercase tracking-widest mb-4">Analisi del testo</p>
+                        <h3 class="text-lg font-medium mb-6 text-stone-800">${item.question}</h3>
+
+                        <div class="space-y-3">
+                            ${item.options.map((opt, index) => `
+                                <button onclick="selectOption(${index})" 
+                                    ${showFeedback ? 'disabled' : ''}
+                                    class="option-btn w-full text-left p-4 rounded-xl border transition-all duration-200 flex justify-between items-center ${getOptionClass(index)}">
+                                    <span>${opt}</span>
+                                    ${getIcon(index)}
+                                </button>
+                            `).join('')}
+                        </div>
+
+                        ${showFeedback ? `
+                            <div class="mt-6 p-4 bg-stone-50 rounded-lg text-sm text-stone-600 italic border-l-2 border-stone-400 fade-in">
+                                ${item.feedback}
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <div class="flex justify-between items-center mt-16">
+                    <button onclick="prev()" 
+                        class="text-stone-400 hover:text-stone-900 transition-colors ${currentState === 0 ? 'invisible' : ''}">
+                        ← Precedente
+                    </button>
+                    
+                    <span class="text-xs font-mono text-stone-400 tracking-tighter">PARTE ${currentState + 1} DI ${data.length}</span>
+
+                    <button onclick="next()" 
+                        ${selectedOption === null ? 'disabled' : ''}
+                        class="px-8 py-3 bg-stone-900 text-white rounded-full hover:bg-stone-800 transition-all disabled:opacity-10">
+                        ${currentState === data.length - 1 ? 'Concludi' : 'Continua →'}
+                    </button>
+                </div>
+            `;
+        }
+
+        function getOptionClass(index) {
+            if (selectedOption === null) return "border-stone-200 hover:border-stone-900 bg-white";
+            const correct = data[currentState].correct;
+            if (index === correct) return "border-emerald-600 bg-emerald-50 text-emerald-900";
+            if (index === selectedOption) return "border-red-400 bg-red-50 text-red-900";
+            return "border-stone-100 opacity-40";
+        }
+
+        function getIcon(index) {
+            if (selectedOption === null) return '';
+            const correct = data[currentState].correct;
+            if (index === correct) return '✓';
+            if (index === selectedOption) return '✕';
+            return '';
+        }
+
+        window.selectOption = (index) => {
+            if (selectedOption !== null) return;
+            selectedOption = index;
+            showFeedback = true;
+            render();
+        };
+
+        window.next = () => {
+            if (currentState < data.length - 1) {
+                currentState++;
+                selectedOption = null;
+                showFeedback = false;
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                render();
+            } else {
+                showConclusion();
+            }
+        };
+
+        window.prev = () => {
+            if (currentState > 0) {
+                currentState--;
+                selectedOption = null;
+                showFeedback = false;
+                render();
+            }
+        };
+
+        function showConclusion() {
+            const root = document.getElementById('root');
+            root.innerHTML = `
+                <div class="text-center py-20 fade-in">
+                    <h2 class="serif text-5xl mb-8">Fine dell'Analisi</h2>
+                    <p class="text-xl text-stone-500 max-w-xl mx-auto mb-12 font-light">
+                        Hai esplorato la complessa evoluzione di una delle figure più ambigue del conflitto siriano. Dalla militanza radicale irachena al governo amministrativo di Idlib.
+                    </p>
+                    <button onclick="location.reload()" class="underline font-bold text-stone-900">Rileggi il dossier</button>
+                </div>
+            `;
+        }
+
+        render();
+    </script>
+</body>
+</html>
